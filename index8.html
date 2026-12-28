@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *,
+        *::before, 
+        *::after{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: hsl(240, 4%, 7%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        :root{
+            --primary: 250 66% 61%;
+        }
+        .btn{
+            all: unset;
+            font-size: 24px;
+            margin-top: 100px;
+            padding: 14px 52px;
+            background: hsl(0, 0%, 0%);
+            color: white;
+            text-transform: uppercase;
+            position: relative;
+            border-radius: 100px;
+            cursor: pointer;
+        }
+        .btn > span{
+            z-index: 10;
+            transition: 0.25s ease;
+        }
+        .btn:hover > span{
+            color: hsl(var(--primary) / 1);
+        }
+        @property --angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+        .btn::before,
+        .btn::after{
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background-color: inherit;
+            border-radius: inherit;
+            background-image: ;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn">
+        <span class="inner">Button</span>
+    </button>
+</body>
+</html>

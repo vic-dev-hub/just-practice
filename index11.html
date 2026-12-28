@@ -1,0 +1,152 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #e0e5ec;
+            margin: 0;
+            width: 100%;
+        }
+        header{
+            padding: 20px;
+            background: #e0e5ec;
+            border: 1px solid;
+        }
+        nav{
+            display: flex;
+            gap: 20px;
+        }
+        input{
+            /* display: none; */
+        }
+        .nav-btn{
+            background: #e0e5ec;
+            padding: 12px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 1px 1px 5px #a3b1c6,
+            -5px -5px 10px #fff;
+            transition: 0.25s;
+        }
+        input:checked ~ label .n1{
+            box-shadow: inset 1px 1px 5px #a3b1c6,
+            inset -5px -5px 10px #fff;
+        }
+        a{
+            text-decoration: none;
+
+        }
+        /* div{
+            width: 203px;
+            height: 33px;
+            border: 2px solid;
+            margin: 200px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        button{
+            width: 200px;
+            height: 30px;
+            font-size: 18px;
+            text-transform: capitalize;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            border-radius: 15px;
+        }
+        button::before{
+            content: '';
+            position: absolute;
+            background: linear-gradient(rgb(59, 141, 255), rgb(255, 51, 255));
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            z-index: -1;
+
+            animation: rotate 4s linear infinite;
+        }
+        div:hover{
+            background-color: rgb(188, 216, 255);
+            box-shadow:  0px 0px 25px rgb(97, 210, 251),
+            0px 0px 25px rgb(99, 147, 186),
+            inset 0px 0px 25px rgb(34, 34, 179);
+        }
+        span{
+            color: ;
+        }
+        @keyframes rotate {
+            from{
+                transform: rotate(0deg);
+            }
+            to{
+                transform: rotate(360deg);
+            }
+        } */
+        button{
+            width: 200px;
+            height: 30px;
+            font-size: 18px;
+            text-transform: capitalize;
+            position: relative;
+            border: none;
+            border-radius: 15px;
+            margin: 200px;
+            color: black;
+            overflow-x: hidden;
+            z-index: 1;
+            transition: 0.3s linear;
+            isolation: none;
+        }
+        button::before{
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgb(59, 141, 255), rgb(255, 51, 255));
+            top: 0;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            border-radius: 15px;
+            z-index: -1;
+            transition: 0.3s linear;
+
+        }
+        button:hover::before{
+            transform: scaleX(1);
+        }
+        button:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <input type="radio" name="menu" id="btn1" checked>
+            <label for="btn1">
+                <a class="nav-btn n1" href="#">Home</a>
+            </label>
+            
+            <input type="radio" name="menu" id="btn2" >
+            <label for="btn2"><a class="nav-btn n2" href="">About</a></label>
+
+            <input type="radio" name="menu" id="btn3" >
+            <label for="btn3"><a class="nav-btn n3" href="">service</a></label>
+
+            <input type="radio" name="menu" id="btn4" >
+            <label for="btn4"><a class="nav-btn n4" href="">contact</a></label>
+
+        </nav>
+    </header>
+    <!-- <div><button>submit</button></div> -->
+     <input type="text" required>
+     <input type="text" required>
+     <button type="submit">submit</button>
+</body>
+</html>

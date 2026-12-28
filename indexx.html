@@ -1,0 +1,142 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: cursive;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background-color: white;
+            box-shadow: 0 3px 8px rgb(166, 166, 166);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        nav a {
+            position: relative;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: black;
+            bottom: 0;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+        nav a:hover::after{
+            transform: scaleX(1);
+        }
+        nav a[href="#home"]::after {
+            transform: scaleX(1);
+        }
+
+        body:has(#contact:target) nav a[href="#home"]::after,
+        body:has(#portfolio:target) nav a[href="#home"]::after,
+        body:has(#about:target) nav a[href="#home"]::after {
+            transform: scaleX(0);
+        }
+
+        body:has(#home:target) nav a[href="#home"]::after,
+        body:has(#contact:target) nav a[href="#contact"]::after,
+        body:has(#portfolio:target) nav a[href="#portfolio"]::after,
+        body:has(#about:target) nav a[href="#about"]::after {
+            transform: scaleX(1);
+        }
+        section {
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            border-bottom: 1px solid;
+            font-size: 8vw;
+        }
+
+        body {
+            background-color: #0B1020;
+            color: #F8FAFC;
+        }
+
+        nav {
+            background-color: #111827;
+            box-shadow: 0 3px 15px #1E3A5F;
+            border-bottom: 1px solid #334155;
+        }
+
+        nav a {
+            color: #CBD5E1;
+        }
+
+        nav a:hover {
+            color: #60A5FA;
+        }
+
+        nav a::after {
+            background: linear-gradient(90deg,
+                    #3B82F6,
+                    #A855F7);
+            box-shadow: 0 0 10px #3B82F6;
+        }
+
+        section {
+            background-color: #1E1B4B;
+            color: #F8FAFC;
+            border-bottom: 1px solid #334155;
+        }
+
+        #contact {
+            background-color: #1a2a4b;
+        }
+
+        #portfolio {
+            background-color: #172554;
+        }
+
+        #about {
+            background-color: #1E1B4B;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#contact">Contact</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <section id="home">Home</section>
+    <section id="contact">Contact</section>
+    <section id="portfolio">portfolio</section>
+    <section id="about">About</section>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card design</title>
+    <style>
+        body{
+            height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+        .container{
+            background-image: url(recipe\ 2.webp);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            border-radius: 40px 0 40px 0;
+
+
+            position: relative;
+            width: 350px;
+            height: 400px;
+            border: none;
+            outline: none;
+            box-shadow: 0 0 15px rgb(63, 63, 63);
+            overflow: hidden;
+        }
+        .container .div{
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 200, 0, .2);
+            transform: translateY(-100%);
+            transition: .5s ease-in-out;
+        }
+        .container:hover .div{
+            transform: translateY(0);
+
+        }
+        .container .divv{
+            width: 100%;
+            height: 35%;
+            background-color: rgba(0, 90, 200, 0.9);
+            position: absolute;
+            bottom: 0;
+            transition: .5s ease-in-out;
+            transform: translateY(100%);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-transform: capitalize;
+            display: flex;
+            flex-direction: column;
+        }
+        .container:hover .divv{
+            transform: translate(0);
+        }
+        p{
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 8px 0 0 15px;
+            color: #ffc107;
+        }
+        h3{
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 1px 0 0 15px;
+            color: #fff;
+        }
+        a{
+            color: white;
+            text-decoration: none;
+            font-size: 1.19rem;
+            width: 120px;
+            height: 40px;
+            background-color: #ffc107;
+            margin-top: auto;
+            border-radius: 40px 0 40px 0;
+            
+            align-self: flex-end;
+            display: grid;
+            place-items: center;
+            -webkit-tap-highlight-color: transparent;
+            transition: 0.2s ease;
+        }
+        a:hover{
+            background-color: #ffd54f;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px #ffc10766;
+
+        }
+        a span{
+            display: inline-block;
+            transition: .3s ease;
+        }
+        a:hover span{
+            transform: translateX(4px);
+
+        }
+        img{
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            width: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="div"></div>
+        <div class="divv">
+            <p>drink</p>
+            <h3>Mango peak smoothie</h3>
+            <a href="#"><b>shop <span>></span></b></a>
+        </div>
+
+        <img src="./logo-peak.webp" alt="">
+
+    </div>
+</body>
+</html>

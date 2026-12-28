@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>peter's & co</h1>
+    </header>
+
+    <form action="">
+        <fieldset>
+            <h1>ADMIN PORTAL</h1>
+            <h3><p>OAU backend portal for admin only, Note - for admin only.</p></h3>
+        </fieldset>
+        <fieldset>
+            <label for="name">
+                <input type="text" minlength="5" maxlength="12" pattern="[a-zA-Z_]{5,12}" placeholder=" " required>
+                <span>Enter Name</span>
+            </label>
+            <label for="email">
+                <input type="email" placeholder=" " required>
+                <span>Enter Email</span>
+            </label>
+            <label for="pswd">
+                <input type="password" minlength="6" maxlength="10" pattern="[a-zA-Z_]{6,10}" placeholder=" " required>
+                <span>Enter Password</span>
+            </label>
+             
+            <button type="submit">login</button>
+        </fieldset>
+    </form>    
+</body>
+</html>

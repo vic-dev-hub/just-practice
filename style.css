@@ -1,0 +1,132 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    
+}
+header{
+    height: 70px;
+    width: 100%;
+    box-shadow: 0 0 12px rgb(106, 106, 106);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+body form{
+   align-self: center;
+   margin: auto;
+}
+form{
+    width: 600px;
+    height: 400px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 15px rgb(35, 34, 34);
+    border-radius: 15px;
+    /* border: 2px solid red; */
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+fieldset{
+    border: none;
+}
+fieldset:first-child{
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+}
+fieldset:first-child h1{
+    align-self: center;
+    padding-top: 10px;
+}
+fieldset:first-child h3{
+    width: 500px;
+    align-self: center;
+    padding-top: 8px;
+
+    overflow: hidden;
+    white-space: nowrap;
+}
+fieldset:first-child h3 p{
+    /* display: inline-block; */
+    padding-left: 100%;
+    animation: 6s linear infinite scroll_bar;
+}
+@keyframes scroll_bar {
+    0%{
+        transform: translateX(0);
+    }
+    100%{
+        transform: translateX(-200%);
+    }
+}
+fieldset:last-child{
+    display: grid;
+}
+label{
+    /* margin: 20px; */
+    width: 100%;
+    height: 60px;
+    margin-bottom: 10px;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    /* border: 2px solid; */
+}
+.chk{
+    display: none;
+}
+label input{
+    width: 90%;
+    height: 70%;
+    outline: none;
+    border: none;
+    border-bottom: 2px solid;
+    font-size: 17px;
+    margin-top: auto;
+}
+label span{
+    position: absolute;
+    left: 36px;
+    top: 14px;
+    font-size: 18px;
+    color: #888;
+    pointer-events: none;
+    transition: .2s ease;
+}
+label input:focus ~ span,
+label input:not(:placeholder-shown) ~ span{
+    top: 0;
+    left: 30px;
+    font-size: 13px;
+    color: #4b4b4b;
+}
+fieldset:last-child button{
+    height: 50px;
+    width: 400px;
+    margin-top: 40px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 15px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgb(83, 83, 83);
+    
+    place-self: center;
+}
+fieldset:last-child button:hover{
+    background-color: rgb(224, 224, 224);
+    color: rgb(30, 30, 30);
+}

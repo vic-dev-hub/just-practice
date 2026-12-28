@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            height: 100vh;
+            width: 100%;
+            display: grid;
+            place-items: center;
+            background-color: #f4f4f4;
+        }
+        .card{
+
+            height: 500px;
+            width: 300px;
+        }
+        .container{
+            /* position: relative; */
+            height: 100%;
+            width: 100%;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                perspective: 1500px;
+
+            transition: all 2s;
+        }
+        #chk{
+            display: none;
+        }
+        .box-1{
+            position: absolute;
+            
+            width: 100%;
+            height: 100%;
+            /* background: white; */
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+            /* perspective: 1500px; */
+        }
+        #chk:checked ~ .container{
+            transform: rotateY(180deg);
+            animation: 2s animate;
+        }
+        .box-2{
+            position: absolute;
+            
+            width: 100%;
+            height: 100%;
+            background: white;
+            backface-visibility: hidden;
+            /* transform-style: preserve-3d; */
+            transform: rotateY(180deg);
+        }
+       
+
+        </style>
+</head>
+<body>
+    <div class="card">
+        <input type="checkbox" aria-hidden="true" name="chk" id="chk">
+    <div class="container">
+        <div class="box-1">
+            <div class="inner">
+                <label aria-hidden="true" for="chk">front</label>
+            </div>
+        </div>
+    
+        <div class="box-2">
+            <div class="inner">
+                <label aria-hidden="true" for="chk">back</label>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+</html>

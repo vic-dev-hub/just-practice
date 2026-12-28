@@ -1,0 +1,182 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    height: 100vh;
+    width: 100%;
+    background: whitesmoke;
+}
+
+#chk {
+    display: none;
+}
+
+header {
+    width: 100%;
+    height: 70px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgb(172, 172, 172);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+}
+
+h2 {
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+label .toggle_btn {
+    width: 22px;
+    height: 3px;
+    background-color: black;
+    margin-left: 15px;
+    position: relative;
+    display: none;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.toggle_btn::before,
+.toggle_btn::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 3px;
+    background-color: black;
+    transition: 0.25s;
+}
+
+.toggle_btn::before {
+    top: -7px;
+}
+
+.toggle_btn::after {
+    top: 7px;
+}
+
+#chk:checked~header label .toggle_btn {
+    background-color: transparent;
+}
+
+#chk:checked~header label .toggle_btn::before {
+    top: 0px;
+    transform: rotate(45deg);
+}
+
+#chk:checked~header label .toggle_btn::after {
+    top: 1.25px;
+    transform: rotate(-45deg);
+}
+
+.list {
+    /* border: 2px solid; */
+    width: 79%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 20px;
+    /* margin-top: 30px; */
+    
+}
+.innerlist{
+    /* border: 2px solid; */
+    display: flex;
+    justify-content: space-between;
+}
+span{
+    /* border: 2px solid; */
+    position: relative;
+}
+.innerlist span:hover,
+.innerlist span:focus,
+.innerlist span:active {
+    border-bottom: 2px solid;
+    transform-origin: right;
+    transition: .3s;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+section{
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    font-size: 4vw;
+}
+@media (max-width:500px) {
+    header {
+        display: flex;
+        align-items: normal;
+        padding-top: 28px;
+        height: 50px;
+    }
+
+    #chk:checked ~ header {
+        height: 280px;
+    }
+
+    h2 {
+        position: relative;
+        margin: -20px auto;
+        font-size: 28px;
+        cursor: default;
+    }
+
+    label .toggle_btn {
+        display: inline-block;
+    }
+
+    .list {
+        display: none;
+        /* border: 2px solid; */
+        width: 100%;
+        height: 100%;
+        margin-top: 50px;
+
+    }
+    .list .innerlist{
+        /* border: 2px solid; */
+        display: flex;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        /* place-content: center; */
+        /* padding: 10px 0px 20px 0px; */
+    }
+
+    .innerlist span{
+        width: 100%;
+        /* border: 2px solid; */
+        height: 100%;
+        text-align: center;
+        padding: 5px;
+        border-top: 1px solid;
+        cursor: pointer;
+    }
+    .innerlist span:hover{
+        background-color: rgb(184, 184, 184);
+    }
+    a{
+        font-size: 21px;
+        /* font-weight: 600; */
+    }
+    #chk:checked ~ header .list {
+        display: block;
+    }
+    .innerlist span:hover,
+    .innerlist span:focus,
+    .innerlist span:active{
+        border: none;
+    }
+    section{
+        font-size: 28px;
+    }
+}

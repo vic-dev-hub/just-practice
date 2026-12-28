@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Site</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: sans-serif; margin: 0; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    gap: 20px;
+    padding: 16px 24px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+  nav a {
+    color: #222;
+    text-decoration: none;
+    text-underline-offset: 6px;
+  }
+
+  /* Home underlined by default */
+  nav a[href="#home"] { text-decoration: underline; }
+
+  /* Remove Home underline when another section is targeted */
+  body:has(#about:target) nav a[href="#home"],
+  body:has(#contact:target) nav a[href="#home"] {
+    text-decoration: none;
+  }
+
+  /* Underline the active link */
+  body:has(#home:target) nav a[href="#home"],
+  body:has(#about:target) nav a[href="#about"],
+  body:has(#contact:target) nav a[href="#contact"] {
+    text-decoration: underline;
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 80px 24px;
+    scroll-margin-top: 60px;
+  }
+
+  /* FLOATING INPUT */
+  .field { position: relative; max-width: 320px; }
+
+  .field input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 56px;
+    padding: 20px 12px 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: #333;
+  }
+
+  .field label {
+    position: absolute;
+    left: 12px;
+    top: 17px;
+    color: #999;
+    pointer-events: none;
+    transition: all 0.2s;
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label {
+    top: 6px;
+    font-size: 12px;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+  <h1>Home</h1>
+</section>
+
+<section id="about">
+  <h1>About</h1>
+</section>
+
+<section id="contact">
+  <h1>Contact</h1>
+  <div class="field">
+    <input id="email" type="email" placeholder=" ">
+    <label for="email">Email</label>
+  </div>
+</section>
+
+</body>
+</html>
